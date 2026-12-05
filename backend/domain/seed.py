@@ -22,6 +22,13 @@ def seed(conn):
                 ON CONFLICT(timetable,slot) DO NOTHING
                 """, [(schedule, *row) for row in slots],
             )
+            # The two late BREAK days (H02/H07) ring at about 08:46/08:48;
+            # their median delay (+7 min) is the same-day-type late-order cue.
+            cursor.execute(
+                "UPDATE bell_slots SET late_delay_seconds=%s "
+                "WHERE timetable=%s AND slot='BREAK' AND late_delay_seconds IS NULL",
+                (420, schedule),
+            )
             for index in range(14):
                 day = f"{schedule}-H{index:02}"
                 held = date(2026, 10, 1) + timedelta(days=2 * index + int(kind == "short"))

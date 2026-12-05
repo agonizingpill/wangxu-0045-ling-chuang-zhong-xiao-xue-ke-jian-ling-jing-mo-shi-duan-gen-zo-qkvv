@@ -1,0 +1,43 @@
+{
+  "day_code": "QW-STD-20261205",
+  "timetable": "QW-STD",
+  "watch_ref": "W-07",
+  "title": "青梧学校东校区 2026-12-05 标准日 · 离线听证单同步归铃演示数据（同一块表 W-07）",
+  "note": "本文件是随实现附带的可复算演示口径：铃位与同日型历史次序取自仓库 seed 的 QW-STD 14 个历史日（FIRST 08:00 / BREAK 08:40，其中 H02、H07 两次晚响 / RETURN 09:00 / FINISH 11:20）；晚响实际时刻为合成演示值。真实同步单可按同一 JSON 契约替换 hearings/corrections 后由 scripts/reconcile_offline_demo.py 或 API 重算。",
+  "slots": [
+    {"slot": "FIRST", "index": 0, "scheduled_second": 28800, "purpose": "class_start", "late_delay_seconds": null, "condition_counts": {"ring": 14, "late": 0, "quiet": 0}},
+    {"slot": "BREAK", "index": 1, "scheduled_second": 31200, "purpose": "break_start", "late_delay_seconds": 420, "condition_counts": {"ring": 12, "late": 2, "quiet": 0}},
+    {"slot": "RETURN", "index": 2, "scheduled_second": 32400, "purpose": "class_start", "late_delay_seconds": null, "condition_counts": {"ring": 14, "late": 0, "quiet": 0}},
+    {"slot": "FINISH", "index": 3, "scheduled_second": 40800, "purpose": "dismissal", "late_delay_seconds": null, "condition_counts": {"ring": 14, "late": 0, "quiet": 0}}
+  ],
+  "corrections": [
+    {"ref": "CAL-W07-0740", "revision": 1, "offset_seconds": 60, "arrived_at": "2026-12-05T08:05:00+08:00", "note": "07:40 与柜端钟比对，W-07 快 60 秒（首次校时）"},
+    {"ref": "CAL-W07-LATE-1120", "revision": 2, "offset_seconds": 300, "arrived_at": "2026-12-05T11:20:00+08:00", "note": "晚到的校时记录：维修复核 07:40 比对基准有误，W-07 实际快 300 秒"}
+  ],
+  "hearings": [
+    {"hid": "T01", "seq": 1, "watch_time": "08:01:05", "condition": "ring", "note": "08:00 第一铃，校门口清楚听见"},
+    {"hid": "T02", "seq": 2, "watch_time": "08:47:35", "condition": "late", "note": "课间铃拖到约 08:47 才响，值班员记晚响"},
+    {"hid": "T03", "seq": 3, "watch_time": "08:52:10", "condition": "late", "note": "08:52 又听到一声铃尾/晚响，与 T02 相隔约 4 分半，担心是隔壁 09:00 铃"},
+    {"hid": "T04", "seq": 4, "watch_time": "09:01:10", "condition": "ring", "note": "09:00 上课铃正常响"},
+    {"hid": "T05", "seq": 5, "watch_time": "11:21:05", "condition": "ring", "note": "11:20 放学铃正常响"}
+  ],
+  "stage1_signoffs": [
+    {"hid": "T01", "slot": "FIRST", "actor": "operator-wangxu", "signed_at": "2026-12-05T09:05:00+08:00"},
+    {"hid": "T04", "slot": "RETURN", "actor": "operator-wangxu", "signed_at": "2026-12-05T09:20:00+08:00"}
+  ],
+  "flip_case": {
+    "description": "最小边界翻转：同一未签边界听证在晚到校时前后改配；已签 FIRST 锚点不动",
+    "slots_ref": "slots",
+    "corrections": [
+      {"ref": "CAL-A", "revision": 1, "offset_seconds": 60},
+      {"ref": "CAL-B-LATE", "revision": 2, "offset_seconds": 420, "arrived_at": "2026-12-05T12:00:00+08:00"}
+    ],
+    "hearings": [
+      {"hid": "F1", "seq": 1, "watch_time": "08:01:05", "condition": "ring"},
+      {"hid": "F2", "seq": 2, "watch_time": "08:52:00", "condition": "ring"}
+    ],
+    "stage1_signoffs": [
+      {"hid": "F1", "slot": "FIRST", "actor": "operator-wangxu"}
+    ]
+  }
+}

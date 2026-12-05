@@ -58,3 +58,38 @@ class RequestInput(Input):
 
 class ApprovalInput(Input):
     change_ref: Code
+
+
+class ClockCorrectionInput(Input):
+    ref: Code
+    offset_seconds: int = Field(ge=-43200, le=43200)
+    revision: int = Field(default=1, ge=1)
+    applies_from_watch: str | None = None
+    arrived_at: str | None = None
+    note: str = ""
+
+
+class OfflineHearingInput(Input):
+    hid: Code
+    seq: int = Field(ge=0)
+    watch_time: str = Field(min_length=4, max_length=12)
+    condition: str = Field(min_length=1, max_length=16)
+    raw_condition: str = ""
+    note: str = ""
+
+
+class OfflineSheetInput(Input):
+    sheet_ref: Code
+    watch_ref: Code
+    hearings: list[OfflineHearingInput] = Field(min_length=1, max_length=200)
+    corrections: list[ClockCorrectionInput] = Field(default_factory=list, max_length=50)
+
+
+class SignAttributionInput(Input):
+    # Omit to confirm the engine's suggested slot; provide a slot code to
+    # manually settle a 待查/conflicted row (the duty officer's decision).
+    slot: Code | None = None
+
+
+class CorrectionArrivalInput(Input):
+    correction: ClockCorrectionInput
